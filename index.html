@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>The Codex · Saga 1.0 preview guide</title>
 <meta name="description" content="A preview of the Codex planned for Saga 1.0, with worked examples from Alice’s Adventures in Wonderland and War and Peace.">
@@ -25,7 +25,7 @@
 *{box-sizing:border-box}
 html{scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--ui);overflow-wrap:break-word}
-h1,h2,h3,p,ol,ul,dl,dd,table{margin:0;padding:0}
+h1,h2,h3,p,ol,ul,dl,dd,table,figure{margin:0;padding:0}
 a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
@@ -58,6 +58,11 @@ h1{font:500 clamp(2.5rem,1.9rem + 2.4vw,3.5rem)/1.05 var(--book);letter-spacing:
 .passage a{color:inherit;text-decoration:none;border-bottom:2px dotted var(--thread)}
 .passage a:hover{background:var(--hover)}
 
+figure a{display:block;border-radius:6px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+figure.form{max-width:33.75rem}
+figcaption{margin-top:.5rem;max-width:40rem;color:var(--muted);font-size:.95rem;line-height:1.45}
+
 table{width:100%;border-collapse:collapse;line-height:1.45}
 caption{text-align:left;color:var(--muted);font-size:.95rem;padding-bottom:.5rem}
 th,td{text-align:left;vertical-align:top;padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--line)}
@@ -82,7 +87,7 @@ footer a{display:inline-block;padding:.5rem 0}
   .intro{grid-area:intro}.guide{grid-area:guide}
   .contents{grid-area:contents;position:sticky;top:1.5rem;align-self:start}
 }
-@media print{.contents,.skip{display:none}main{display:block}.guide{margin-top:2rem}.entry{break-inside:avoid}}
+@media print{.contents,.skip{display:none}main{display:block}.guide{margin-top:2rem}.entry,figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -93,7 +98,7 @@ footer a{display:inline-block;padding:.5rem 0}
 <div class="intro">
   <h1>The Codex</h1>
   <p class="lead">Keep the people, places and things in your book beside your writing. The examples here come from two novels you may already know.</p>
-  <p class="preview"><strong>This is a preview of Saga 1.0.</strong> The Codex is not in the current release. This guide describes the planned design, so names and steps may change.</p>
+  <p class="preview"><strong>This is a preview of Saga 1.0.</strong> The Codex is not in the current release. This guide describes the planned design, so names and steps may change. The screenshots come from a development build. Select one to see it full size.</p>
 </div>
 
 <nav class="contents" aria-labelledby="contents-title">
@@ -117,10 +122,14 @@ footer a{display:inline-block;padding:.5rem 0}
   <p class="passage">Alice ran across the field after the White Rabbit.</p>
   <ol>
     <li>Select <strong>White Rabbit</strong> in the sentence.</li>
-    <li>Choose <strong>Create Codex entry</strong>.</li>
+    <li>Open <strong>Commands</strong> at the top of the window and choose <strong>Create Codex entry</strong>.</li>
     <li>Keep the name <strong>White Rabbit</strong> and put the entry in <strong>Characters</strong>.</li>
     <li>Choose <strong>Create entry</strong>.</li>
   </ol>
+  <figure class="form">
+    <a href="images/01-create-entry.png"><img src="images/01-create-entry.png" width="1080" height="730" loading="lazy" alt="The Create Codex entry form, with Characters as the collection, White Rabbit as the name, and the box to link the selected words ticked."></a>
+    <figcaption>The name comes from the words you selected.</figcaption>
+  </figure>
   <p>The sentence reads the same as before, with a dotted line under the linked name:</p>
   <p class="passage">Alice ran across the field after the <a href="#white-rabbit">White Rabbit</a>.</p>
   <p>In this guide, a dotted name takes you to that character’s finished entry further down the page. A name is all an entry needs, so the rest can wait until you have something to add.</p>
@@ -134,16 +143,27 @@ footer a{display:inline-block;padding:.5rem 0}
     <thead><tr><th scope="col">Label</th><th scope="col">Type</th><th scope="col">Value</th></tr></thead>
     <tbody>
       <tr><th scope="row">Eyes</th><td>Text</td><td>Pink</td></tr>
-      <tr><th scope="row">Carries</th><td>List</td><td>Pocket watch, white kid gloves, fan</td></tr>
+      <tr><th scope="row">Carries</th><td>Text</td><td>Pocket watch, white kid gloves, fan</td></tr>
       <tr><th scope="row">Role</th><td>Text</td><td>Herald at the Knave’s trial</td></tr>
     </tbody>
   </table>
+  <p>In the entry, choose <strong>Add field</strong> and fill in the form. Choose <strong>Add field</strong> at the bottom of the form to keep it.</p>
+  <p>To change a field later, click its value, make the change and choose <strong>Save field</strong> before you close the form. If you close it first, the change is lost.</p>
 </section>
 
 <section id="relationships">
   <h2>Connect two characters</h2>
   <p>Make a second entry for Alice, then connect it to the White Rabbit’s. You describe the relationship from each side, because two people seldom see each other the same way. Alice is curious enough to follow him underground, while he takes her for his housemaid.</p>
-  <p>You connect them once, and each entry shows its own side. Here are both entries, finished:</p>
+  <p>In the White Rabbit’s entry, choose <strong>Connect</strong> and pick Alice. The form asks what each one is to the other:</p>
+  <table>
+    <caption>Connecting the White Rabbit to Alice</caption>
+    <thead><tr><th scope="col">The form asks</th><th scope="col">Answer</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">White Rabbit is their</th><td>Unwitting guide</td></tr>
+      <tr><th scope="row">In return, they are</th><td>Mistaken for his housemaid</td></tr>
+    </tbody>
+  </table>
+  <p>Choose <strong>Connect</strong> to finish. You do this once, and each entry shows what the other character is. Here are both entries, finished:</p>
   <div class="pair">
     <article class="entry" id="white-rabbit" aria-labelledby="white-rabbit-name">
       <p class="kind">Characters</p>
@@ -152,7 +172,7 @@ footer a{display:inline-block;padding:.5rem 0}
         <div><dt>Eyes</dt><dd>Pink</dd></div>
         <div><dt>Carries</dt><dd>Pocket watch, white kid gloves, fan</dd></div>
         <div><dt>Role</dt><dd>Herald at the Knave’s trial</dd></div>
-        <div><dt>Relationship</dt><dd><a href="#alice">Alice</a>: mistook her for his housemaid</dd></div>
+        <div><dt>Relationship</dt><dd><a href="#alice">Alice</a>: Mistaken for his housemaid</dd></div>
       </dl>
     </article>
     <article class="entry" id="alice" aria-labelledby="alice-name">
@@ -161,7 +181,7 @@ footer a{display:inline-block;padding:.5rem 0}
       <dl>
         <div><dt>Cat</dt><dd>Dinah</dd></div>
         <div><dt>Role</dt><dd>Witness at the Knave’s trial</dd></div>
-        <div><dt>Relationship</dt><dd><a href="#white-rabbit">White Rabbit</a>: followed him down the rabbit-hole</dd></div>
+        <div><dt>Relationship</dt><dd><a href="#white-rabbit">White Rabbit</a>: Unwitting guide</dd></div>
       </dl>
     </article>
   </div>
@@ -171,6 +191,11 @@ footer a{display:inline-block;padding:.5rem 0}
   <h2>Choose which words to link</h2>
   <p>The same word can mean a character in one place and something else in the next, so you decide which ones to link. This passage says “rabbit” four times, but only two of them are the White Rabbit.</p>
   <p class="passage"><a href="#alice">Alice</a> had met a rabbit before, though never one that checked the time. She chased the <a href="#white-rabbit">White Rabbit</a> across the field, but the <a href="#white-rabbit">Rabbit</a> was down the rabbit-hole before she could ask why he was late.</p>
+  <figure>
+    <a href="images/02-white-rabbit.png"><img src="images/02-white-rabbit.png" width="2222" height="1248" loading="lazy" alt="A page in Saga beside the White Rabbit’s entry. In the passage, Alice, White Rabbit and Rabbit are underlined with dots, while “a rabbit” and “rabbit-hole” are plain. The entry shows his three fields and his relationship with Alice."></a>
+    <figcaption>The linked words, with the White Rabbit’s entry open beside them.</figcaption>
+  </figure>
+  <p>To link words to an entry you already have, select them, open the <strong>Insert</strong> menu and choose <strong>Link to Codex</strong>. Then choose the entry.</p>
   <table>
     <caption>What to do with each one</caption>
     <thead><tr><th scope="col">Words</th><th scope="col">Choice</th></tr></thead>
@@ -199,7 +224,11 @@ footer a{display:inline-block;padding:.5rem 0}
   </table>
   <p>Her mother is called Nataly too, and either of them can be Countess Rostóva. A matching name is therefore only a hint, and you have to read the sentence to know who is meant.</p>
   <p class="passage">The callers had come to congratulate Nataly, and there were two of her. <a href="#countess">Countess Rostóva</a> received them in the drawing room. <a href="#natasha">Natásha</a> ran in with her doll, laughing too hard to explain it.</p>
-  <p>“Nataly” stays unlinked here because it means both women. The other two names each point to one person.</p>
+  <figure>
+    <a href="images/03-natasha.png"><img src="images/03-natasha.png" width="2222" height="1056" loading="lazy" alt="A page in Saga beside Natásha Rostóva’s entry. Countess Rostóva and Natásha are underlined with dots and Nataly is plain. The entry lists Countess Rostóva among Natásha’s other names, and again under Relationships as her mother."></a>
+    <figcaption>“Countess Rostóva” is one of Natásha’s other names, but here it links to her mother.</figcaption>
+  </figure>
+  <p>“Nataly” stays unlinked because it means both women here. “Countess Rostóva” could mean either of them too, which is why it is also listed in Natásha’s entry. In this sentence it is her mother who receives the callers, so the words link to the mother’s entry. “Natásha” means only the daughter.</p>
   <div class="pair">
     <article class="entry" id="natasha" aria-labelledby="natasha-name">
       <p class="kind">Characters</p>
@@ -207,7 +236,7 @@ footer a{display:inline-block;padding:.5rem 0}
       <dl>
         <div><dt>Other names</dt><dd>Natálya Ilyníchna, Nataly, Natalie, Countess Rostóva</dd></div>
         <div><dt>Father</dt><dd>Count Ilyá Rostóv</dd></div>
-        <div><dt>Relationship</dt><dd><a href="#countess">Countess Rostóva</a>: her mother</dd></div>
+        <div><dt>Relationship</dt><dd><a href="#countess">Countess Rostóva</a>: Mother</dd></div>
       </dl>
     </article>
     <article class="entry" id="countess" aria-labelledby="countess-name">
@@ -216,7 +245,7 @@ footer a{display:inline-block;padding:.5rem 0}
       <dl>
         <div><dt>Other names</dt><dd>Nataly, Nataly Shinshiná (before her marriage)</dd></div>
         <div><dt>Husband</dt><dd>Count Ilyá Rostóv</dd></div>
-        <div><dt>Relationship</dt><dd><a href="#natasha">Natásha Rostóva</a>: her youngest daughter</dd></div>
+        <div><dt>Relationship</dt><dd><a href="#natasha">Natásha Rostóva</a>: Daughter</dd></div>
       </dl>
     </article>
   </div>
@@ -224,13 +253,13 @@ footer a{display:inline-block;padding:.5rem 0}
 
 <section id="change">
   <h2>Unlink or delete</h2>
-  <p>Links and entries are meant to be easy to undo without touching your writing. Take this sentence:</p>
+  <p>You can remove a link or an entry without touching your writing. Take this sentence:</p>
   <p class="passage">The <a href="#white-rabbit">Rabbit</a> was late again.</p>
   <ul>
-    <li><strong>If you unlink the name,</strong> the dotted line goes and the White Rabbit’s entry stays.</li>
-    <li><strong>If you delete the entry,</strong> its details, links and relationships go with it.</li>
+    <li><strong>To unlink a name,</strong> click it and choose <strong>Unlink</strong>. The dotted line goes and the White Rabbit’s entry stays.</li>
+    <li><strong>To delete an entry,</strong> choose <strong>Move to Trash</strong>. Its links stay, so you can put it back. <strong>Empty trash</strong> removes the entry for good, with its details, links and relationships.</li>
   </ul>
-  <p>Either way, the sentence should still read “The Rabbit was late again.”</p>
+  <p>Whichever you choose, the sentence still reads “The Rabbit was late again.”</p>
 </section>
 
 <section id="sources">
