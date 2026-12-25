@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>The Codex · Saga 1.0 preview guide</title>
+<meta name="description" content="A preview of the Codex planned for Saga 1.0, with worked examples from Alice’s Adventures in Wonderland and War and Peace.">
+<link rel="canonical" href="https://saga.copperlight.net/">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#111317;--bar:#191b20;--panel:#1a1c21;--text:#e2e3e7;--soft:#c1c4cb;--muted:#a4a8b3;
+  --line:#363940;--accent:#ebcb96;--page:#24262b;--ink:#e6e3df;--thread:#b5a17f;--hover:#34373e;
+  --ui:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --book:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  color-scheme:dark;
+}
+@media(prefers-color-scheme:light){:root{
+  --bg:#f3efe7;--bar:#f8f4ec;--panel:#ece7dd;--text:#302e2b;--soft:#4f4a46;--muted:#59544f;
+  --line:#d1cabe;--accent:#814622;--page:#fcf6e9;--ink:#39332d;--thread:#885928;--hover:#e0dbd1;
+  color-scheme:light;
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--ui);overflow-wrap:break-word}
+h1,h2,h3,p,ol,ul,dl,dd,table{margin:0;padding:0}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--accent);color:var(--bg);padding:.5rem 1rem;z-index:2}
+.skip:focus{top:.5rem}
+
+.bar{background:var(--bar);border-bottom:1px solid var(--line)}
+.bar p{max-width:72rem;margin:auto;padding:.75rem 1.25rem;color:var(--soft)}
+.bar strong{color:var(--accent);font:600 1.35rem/1.2 var(--book);margin-right:.5rem}
+
+main{max-width:72rem;margin:auto;padding:2.5rem 1.25rem 4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem}
+h1{font:500 clamp(2.5rem,1.9rem + 2.4vw,3.5rem)/1.05 var(--book);letter-spacing:-.015em}
+.lead{margin-top:1rem;font-size:1.2rem;line-height:1.5;color:var(--soft);max-width:38rem}
+.preview{margin-top:1.5rem;padding:1rem 1.25rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;max-width:40rem}
+
+.contents h2{font-size:.95rem;font-weight:500;line-height:1.4;color:var(--muted)}
+.contents ul{list-style:none;margin-top:.25rem}
+.contents a{display:block;padding:.65rem 0;line-height:1.4;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}
+.contents a:hover{color:var(--accent)}
+
+.guide{display:grid;grid-template-columns:minmax(0,1fr);gap:4rem}
+.guide section{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.guide h2{font-size:clamp(1.6rem,1.45rem + .6vw,1.9rem);line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.guide section>p:not(.passage),.guide section>ol,.guide section>ul{max-width:40rem}
+.guide section>ol,.guide section>ul{padding-left:1.5rem;display:grid;gap:.5rem}
+.guide li::marker{color:var(--accent);font-weight:600}
+
+/* Sample manuscript text. Dotted names lead to the finished entry on this page. */
+.passage{background:var(--page);color:var(--ink);border-radius:6px;padding:1.5rem;font:400 clamp(1.25rem,1.1rem + .6vw,1.5rem)/1.5 var(--book);box-shadow:inset 0 0 0 1px var(--line)}
+.passage a{color:inherit;text-decoration:none;border-bottom:2px dotted var(--thread)}
+.passage a:hover{background:var(--hover)}
+
+table{width:100%;border-collapse:collapse;line-height:1.45}
+caption{text-align:left;color:var(--muted);font-size:.95rem;padding-bottom:.5rem}
+th,td{text-align:left;vertical-align:top;padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-weight:500;font-size:.95rem}
+tbody th{font-weight:600;width:34%}
+
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:.5rem}
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.25rem}
+.entry:target{border-color:var(--accent)}
+.entry .kind{font-size:.95rem;line-height:1.4;color:var(--muted)}
+.entry h3{font:600 1.5rem/1.2 var(--book);margin:.25rem 0 1rem}
+.entry dl div{padding:.6rem 0;border-top:1px solid var(--line);line-height:1.45}
+.entry dt{color:var(--muted);font-size:.95rem}
+footer{border-top:1px solid var(--line);padding-top:1rem;color:var(--muted)}
+footer a{display:inline-block;padding:.5rem 0}
+
+@media(min-width:42rem){
+  .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:60rem){
+  main{grid-template-columns:13rem minmax(0,1fr);grid-template-areas:"contents intro" "contents guide";grid-template-rows:auto 1fr;column-gap:4rem;row-gap:4rem;padding-top:3.5rem}
+  .intro{grid-area:intro}.guide{grid-area:guide}
+  .contents{grid-area:contents;position:sticky;top:1.5rem;align-self:start}
+}
+@media print{.contents,.skip{display:none}main{display:block}.guide{margin-top:2rem}.entry{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the guide</a>
+<header class="bar"><p><strong>Saga</strong> 1.0 preview guide</p></header>
+
+<main id="top">
+<div class="intro">
+  <h1>The Codex</h1>
+  <p class="lead">Keep the people, places and things in your book beside your writing. The examples here come from two novels you may already know.</p>
+  <p class="preview"><strong>This is a preview of Saga 1.0.</strong> The Codex is not in the current release. This guide describes the planned design, so names and steps may change.</p>
+</div>
+
+<nav class="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">In this guide</h2>
+  <ul>
+    <li><a href="#create">Make an entry</a></li>
+    <li><a href="#fields">Add details</a></li>
+    <li><a href="#relationships">Connect two characters</a></li>
+    <li><a href="#occurrences">Choose which words to link</a></li>
+    <li><a href="#names">One person, several names</a></li>
+    <li><a href="#change">Unlink or delete</a></li>
+    <li><a href="#sources">About the examples</a></li>
+  </ul>
+</nav>
+
+<div class="guide" id="guide">
+
+<section id="create">
+  <h2>Make an entry</h2>
+  <p>Start from a name you have already written. Suppose this line is in your manuscript:</p>
+  <p class="passage">Alice ran across the field after the White Rabbit.</p>
+  <ol>
+    <li>Select <strong>White Rabbit</strong> in the sentence.</li>
+    <li>Choose <strong>Create Codex entry</strong>.</li>
+    <li>Keep the name <strong>White Rabbit</strong> and put the entry in <strong>Characters</strong>.</li>
+    <li>Choose <strong>Create entry</strong>.</li>
+  </ol>
+  <p>The sentence reads the same as before, with a dotted line under the linked name:</p>
+  <p class="passage">Alice ran across the field after the <a href="#white-rabbit">White Rabbit</a>.</p>
+  <p>In this guide, a dotted name takes you to that character’s finished entry further down the page. A name is all an entry needs, so the rest can wait until you have something to add.</p>
+</section>
+
+<section id="fields">
+  <h2>Add details</h2>
+  <p>Add a field for any fact you would otherwise have to hunt for. Each one has a label, a type and a value. These three would save a writer from rereading the book to check what the White Rabbit looks like and does.</p>
+  <table>
+    <caption>Fields for the White Rabbit</caption>
+    <thead><tr><th scope="col">Label</th><th scope="col">Type</th><th scope="col">Value</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Eyes</th><td>Text</td><td>Pink</td></tr>
+      <tr><th scope="row">Carries</th><td>List</td><td>Pocket watch, white kid gloves, fan</td></tr>
+      <tr><th scope="row">Role</th><td>Text</td><td>Herald at the Knave’s trial</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="relationships">
+  <h2>Connect two characters</h2>
+  <p>Make a second entry for Alice, then connect it to the White Rabbit’s. You describe the relationship from each side, because two people seldom see each other the same way. Alice is curious enough to follow him underground, while he takes her for his housemaid.</p>
+  <p>You connect them once, and each entry shows its own side. Here are both entries, finished:</p>
+  <div class="pair">
+    <article class="entry" id="white-rabbit" aria-labelledby="white-rabbit-name">
+      <p class="kind">Characters</p>
+      <h3 id="white-rabbit-name">White Rabbit</h3>
+      <dl>
+        <div><dt>Eyes</dt><dd>Pink</dd></div>
+        <div><dt>Carries</dt><dd>Pocket watch, white kid gloves, fan</dd></div>
+        <div><dt>Role</dt><dd>Herald at the Knave’s trial</dd></div>
+        <div><dt>Relationship</dt><dd><a href="#alice">Alice</a>: mistook her for his housemaid</dd></div>
+      </dl>
+    </article>
+    <article class="entry" id="alice" aria-labelledby="alice-name">
+      <p class="kind">Characters</p>
+      <h3 id="alice-name">Alice</h3>
+      <dl>
+        <div><dt>Cat</dt><dd>Dinah</dd></div>
+        <div><dt>Role</dt><dd>Witness at the Knave’s trial</dd></div>
+        <div><dt>Relationship</dt><dd><a href="#white-rabbit">White Rabbit</a>: followed him down the rabbit-hole</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section id="occurrences">
+  <h2>Choose which words to link</h2>
+  <p>The same word can mean a character in one place and something else in the next, so you decide which ones to link. This passage says “rabbit” four times, but only two of them are the White Rabbit.</p>
+  <p class="passage"><a href="#alice">Alice</a> had met a rabbit before, though never one that checked the time. She chased the <a href="#white-rabbit">White Rabbit</a> across the field, but the <a href="#white-rabbit">Rabbit</a> was down the rabbit-hole before she could ask why he was late.</p>
+  <table>
+    <caption>What to do with each one</caption>
+    <thead><tr><th scope="col">Words</th><th scope="col">Choice</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">a rabbit</th><td>Leave it. This is any ordinary rabbit.</td></tr>
+      <tr><th scope="row">White Rabbit</th><td>Link it. This is his full name.</td></tr>
+      <tr><th scope="row">the Rabbit</th><td>Link it. The name is shorter, but it is still him.</td></tr>
+      <tr><th scope="row">rabbit-hole</th><td>Leave it. This is a place, and it could have an entry of its own.</td></tr>
+    </tbody>
+  </table>
+  <p>Mary Ann needs the same care. The White Rabbit calls Alice by that name, but Mary Ann is his housemaid. If you linked every “Mary Ann” to Alice, you would mix up two people. Give Mary Ann her own entry if you need one, and record the mistake as Alice and the White Rabbit’s relationship.</p>
+</section>
+
+<section id="names">
+  <h2>One person, several names</h2>
+  <p>In <cite>War and Peace</cite>, the name a person goes by depends on who is speaking. Natásha Rostóva needs one entry, with the other names listed inside it.</p>
+  <table>
+    <caption>Natásha’s names, and where to find them</caption>
+    <thead><tr><th scope="col">Name</th><th scope="col">Who uses it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Natásha</th><td>The narrator, throughout</td></tr>
+      <tr><th scope="row">Natálya Ilyníchna</th><td>Borís, in Book One, chapter XIV. It is her formal first name followed by a form of her father’s name, Ilyá.</td></tr>
+      <tr><th scope="row">Nataly</th><td>Denísov, in Book Four, chapter XVI</td></tr>
+      <tr><th scope="row">Natalie</th><td>Her sister Véra, in Book Six, chapter XXI</td></tr>
+    </tbody>
+  </table>
+  <p>Her mother is called Nataly too, and either of them can be Countess Rostóva. A matching name is therefore only a hint, and you have to read the sentence to know who is meant.</p>
+  <p class="passage">The callers had come to congratulate Nataly, and there were two of her. <a href="#countess">Countess Rostóva</a> received them in the drawing room. <a href="#natasha">Natásha</a> ran in with her doll, laughing too hard to explain it.</p>
+  <p>“Nataly” stays unlinked here because it means both women. The other two names each point to one person.</p>
+  <div class="pair">
+    <article class="entry" id="natasha" aria-labelledby="natasha-name">
+      <p class="kind">Characters</p>
+      <h3 id="natasha-name">Natásha Rostóva</h3>
+      <dl>
+        <div><dt>Other names</dt><dd>Natálya Ilyníchna, Nataly, Natalie, Countess Rostóva</dd></div>
+        <div><dt>Father</dt><dd>Count Ilyá Rostóv</dd></div>
+        <div><dt>Relationship</dt><dd><a href="#countess">Countess Rostóva</a>: her mother</dd></div>
+      </dl>
+    </article>
+    <article class="entry" id="countess" aria-labelledby="countess-name">
+      <p class="kind">Characters</p>
+      <h3 id="countess-name">Countess Rostóva</h3>
+      <dl>
+        <div><dt>Other names</dt><dd>Nataly, Nataly Shinshiná (before her marriage)</dd></div>
+        <div><dt>Husband</dt><dd>Count Ilyá Rostóv</dd></div>
+        <div><dt>Relationship</dt><dd><a href="#natasha">Natásha Rostóva</a>: her youngest daughter</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section id="change">
+  <h2>Unlink or delete</h2>
+  <p>Links and entries are meant to be easy to undo without touching your writing. Take this sentence:</p>
+  <p class="passage">The <a href="#white-rabbit">Rabbit</a> was late again.</p>
+  <ul>
+    <li><strong>If you unlink the name,</strong> the dotted line goes and the White Rabbit’s entry stays.</li>
+    <li><strong>If you delete the entry,</strong> its details, links and relationships go with it.</li>
+  </ul>
+  <p>Either way, the sentence should still read “The Rabbit was late again.”</p>
+</section>
+
+<section id="sources">
+  <h2>About the examples</h2>
+  <p>The sample sentences were written for this guide and are not quotations. The characters, names and events were checked against these Project Gutenberg editions, which are free to read online:</p>
+  <ul>
+    <li><a href="https://www.gutenberg.org/ebooks/11"><cite>Alice’s Adventures in Wonderland</cite></a> by Lewis Carroll, eBook 11</li>
+    <li><a href="https://www.gutenberg.org/ebooks/2600"><cite>War and Peace</cite></a> by Leo Tolstoy, translated by Louise and Aylmer Maude, eBook 2600</li>
+  </ul>
+  <p>Name spellings and chapter numbers follow those editions.</p>
+</section>
+
+<footer><a href="#top">Back to top</a></footer>
+</div>
+</main>
+</body>
+</html>
